@@ -256,5 +256,58 @@ document.addEventListener('click', (e) => {
   }
 }, true);
 </script>
+<script type="module">
+import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyBEUFehmB0oR5Dg6F1q5G7P0Uo8jKZJ6k",
+  authDomain: "paperoute-9cf2d.firebaseapp.com",
+  projectId: "paperoute-9cf2d",
+  storageBucket: "paperoute-9cf2d.appspot.com",
+  messagingSenderId: "123456789",
+  appId: "1:123456789:web:abcdef123456"
+};
+const app = initializeApp(firebaseConfig, "realAuth");
+const realAuth = getAuth(app);
+
+// Find inputs by placeholder, not by ID
+function findInput(keyword){
+  const inputs = document.querySelectorAll('input');
+  for(let i of inputs){
+    if(i.placeholder && i.placeholder.toLowerCase().includes(keyword)) return i;
+    if(i.type === 'email' && keyword==='email') return i;
+  }
+  return null;
+}
+
+document.addEventListener('click', async (e) => {
+  const txt = e.target.textContent ? e.target.textContent.trim().toUpperCase() : '';
+  // Only bottom CREATE ACCOUNT button, not the top tab
+  if(txt === 'CREATE ACCOUNT' || txt === 'CREATE ACCOUNT →'){
+    const emailInput = findInput('email');
+    const passInput = findInput('password');
+    const codeInput = document.getElementById('inviteCodeInput');
+    if(!emailInput || !passInput) return;
+    // If invite box exists and is visible, check it
+    if(codeInput && codeInput.offsetParent !== null){
+      if(codeInput.value.trim().toUpperCase() !== 'HUB2026'){
+        alert('Invalid Invite Code!');
+        return;
+      }
+    }
+    const email = emailInput.value.trim();
+    const pass = passInput.value;
+    if(!email || !pass) return;
+    try{
+      await createUserWithEmailAndPassword(realAuth, email, pass);
+      alert('REAL Account Created in Firebase! Welcome to NairobiHub!');
+      location.reload();
+    }catch(err){
+      alert('Firebase Error: ' + err.message);
+    }
+  }
+}, true);
+</script>
 </body>
 </html>
