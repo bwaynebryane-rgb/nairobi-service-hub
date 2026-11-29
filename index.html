@@ -174,5 +174,50 @@ function updateAuthUI(){
 }
 updateAuthUI();
 </script>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getAuth, signInWithEmailAndPassword, createUserWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyBBLB0BNUb2R8NKwMrVRLNHiTsR56oyyAo",
+  authDomain: "nairobi-service-hub.firebaseapp.com",
+  projectId: "nairobi-service-hub",
+  storageBucket: "nairobi-service-hub.firebasestorage.app",
+  messagingSenderId: "248912405135",
+  appId: "1:248912405135:web:22bf824d136ebd8ce186fa"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+window.firebaseAuth = auth;
+
+window.loginUser = async () => {
+  const email = document.getElementById('email').value;
+  const pass = document.getElementById('password').value;
+  try {
+    const userCred = await signInWithEmailAndPassword(auth, email, pass);
+    localStorage.setItem('hubUser', userCred.user.email);
+    alert("Logged in!");
+    location.reload();
+  } catch(e){ alert(e.message); }
+};
+
+window.signupUser = async () => {
+  const email = document.getElementById('email').value;
+  const pass = document.getElementById('password').value;
+  try {
+    const userCred = await createUserWithEmailAndPassword(auth, email, pass);
+    localStorage.setItem('hubUser', userCred.user.email);
+    alert("Account created!");
+    location.reload();
+  } catch(e){ alert(e.message); }
+};
+
+window.logoutUser = async () => {
+  await signOut(auth);
+  localStorage.removeItem('hubUser');
+  location.reload();
+};
+</script>
 </body>
 </html>
