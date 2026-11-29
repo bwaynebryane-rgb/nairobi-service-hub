@@ -219,5 +219,42 @@ window.logoutUser = async () => {
   location.reload();
 };
 </script>
+<script>
+// === INVITE CODE GATE ===
+const INVITE_CODE = "HUB2026";
+
+// Add invite box automatically when page loads
+window.addEventListener('load', () => {
+  setTimeout(() => {
+    const allInputs = document.querySelectorAll('input');
+    allInputs.forEach(inp => {
+      if(inp.placeholder && inp.placeholder.toLowerCase().includes('password')){
+        // Don't add twice
+        if(document.getElementById('inviteCodeInput')) return;
+        const invite = document.createElement('input');
+        invite.id = 'inviteCodeInput';
+        invite.placeholder = 'Enter Invite Code (Ask Admin)';
+        invite.style.cssText = 'width:100%;padding:12px;margin:10px 0;border:1px solid #ddd;border-radius:8px;';
+        inp.parentNode.insertBefore(invite, inp.nextSibling);
+      }
+    });
+  }, 500);
+});
+
+// Block signup if code is wrong
+document.addEventListener('click', (e) => {
+  if(e.target.textContent && e.target.textContent.toUpperCase().includes('CREATE ACCOUNT')){
+    const codeInput = document.getElementById('inviteCodeInput');
+    if(codeInput){
+      if(codeInput.value.trim().toUpperCase() !== INVITE_CODE){
+        e.stopPropagation();
+        e.preventDefault();
+        alert('Invalid Invite Code! Ask Brian for the correct code to join NairobiHub.');
+        return false;
+      }
+    }
+  }
+}, true);
+</script>
 </body>
 </html>
