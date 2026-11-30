@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NairobiHub - Admin</title>
+<style>
+body{font-family:Arial;background:#0f172a;color:white;margin:0;padding:20px}
+.card{background:#1e293b;padding:20px;border-radius:12px;margin-bottom:15px}
+h1{color:#facc15} .red{color:#f87171}
+input,select{width:100%;padding:12px;margin:8px 0;border-radius:8px;border:none}
+button{background:#facc15;color:black;padding:12px 20px;border:none;border-radius:8px;font-weight:bold;cursor:pointer;width:100%}
+table{width:100%;border-collapse:collapse} th,td{padding:10px;border-bottom:1px solid #334155;text-align:left;font-size:14px}
+.stat{font-size:32px;font-weight:bold;color:#facc15}
+</style>
+</head>
+<body>
+<div id="loginBox" class="card">
+<h1>NAIROBIHUB ADMIN</h1>
+<p>Admin Only - dailykelyrics@gmail.com</p>
+<input id="email" placeholder="Admin Email" value="dailykelyrics@gmail.com">
+<input id="pass" type="password" placeholder="Password">
+<button onclick="login()">LOGIN AS ADMIN</button>
+<p id="msg"></p>
+</div>
+
+<div id="dash" style="display:none">
+<h1>Welcome Admin 👑</h1>
+<p id="adminEmail"></p>
+<div class="card"><div>Total Users</div><div class="stat" id="totalUsers">0</div></div>
+<div class="card"><h3>Invite Code</h3><input id="inviteInput" value="HUB2026"><button onclick="saveCode()">SAVE NEW CODE</button><p>Current code: <b id="currentCode">HUB2026</b></p></div>
+<div class="card"><h3>Users (From Firestore)</h3><table><thead><tr><th>Email</th><th>Date Joined</th><th>Action</th></tr></thead><tbody id="userList"></tbody></table><p style="font-size:12px;opacity:.7">Note: Users appear here after we add Firestore saving to signup. For now you can see them in Firebase > Authentication.</p></div>
+<div class="card"><h3>Services</h3><input id="serviceName" placeholder="Service Name e.g. Cleaning"><input id="servicePrice" placeholder="Price e.g. 1500"><button onclick="addService()">ADD SERVICE</button><div id="serviceList"></div></div>
+<button onclick="logout()" style="background:#ef4444;color:white">LOGOUT</button>
+</div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import { getFirestore, collection, getDocs, addDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+// PASTE YOUR REAL firebaseConfig HERE - same one from index.html
+const firebaseConfig = {
+  apiKey: "YOUR_API_KEY",
+  authDomain: "YOUR_PROJECT.firebaseapp.com",
+  projectId: "YOUR_PROJECT_ID",
+  storageBucket: "YOUR_PROJECT.appspot.com",
+  messagingSenderId: "YOUR_SENDER_ID",
+  appId: "YOUR_APP_ID"
+};
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+const ADMIN_EMAIL = "dailykelyrics@gmail.com";
+
+window.login = async () => {
+  const email = document.getElementById('email').value.trim();
+  const pass = document.getElementById('pass').value;
+  if(email.toLowerCase() !== ADMIN_EMAIL){ document.getElementById('msg').innerText = "Access Denied - Not Admin"; return; }
+  try{
+    await signInWithEmailAndPassword(auth, email, pass);
+  }catch(e){ document.getElementById('msg').innerText = e.message; }
+};
+
+onAuthStateChanged(auth, async (user) => {
+  if(user && user.email.toLowerCase() === ADMIN_EMAIL){
+    document.getElementById('loginBox').style.display='none';
+    document.getElementById('dash').style.display='block';
+    document.getElementById('adminEmail').innerText = "Logged in as: " + user.email;
+    loadUsers();
+  } else if(user){
+    alert("Not Admin!"); await signOut(auth);
+  }
+});
+
+async function loadUsers(){
+  try{
+    const snap = await getDocs(collection(db, "users"));
+    document.getElementById('totalUsers').innerText = snap.size;
+    let html = "";
+    snap.forEach(d => { const u=d.data(); html += `<tr><td>${u.email||''}</td><td>${u.createdAt||''}</td><td><button onclick="alert('Delete from Firebase > Authentication')">Manage</button></td></tr>`; });
+    document.getElementById('userList').innerHTML = html || "<tr><td colspan=3>No users in Firestore yet</td></tr>";
+  }catch(e){ document.getElementById('totalUsers').innerText = "Check Firestore"; }
+}
+
+window.saveCode = () => {
+  const v = document.getElementById('inviteInput').value.trim().toUpperCase();
+  localStorage.setItem('hubInviteCode', v);
+  document.getElementById('currentCode').innerText = v;
+  alert("New Invite Code Saved (in this browser): " + v + " - Also update index.html to make it work for everyone");
+};
+
+window.addService = async () => {
+  const name = document.getElementById('serviceName').value;
+  const price = document.getElementById('servicePrice').value;
+  if(!name) return;
+  await addDoc(collection(db, "services"), {name, price, createdAt: new Date().toISOString()});
+  document.getElementById('serviceList').innerHTML += `<p>✅ ${name} - Ksh ${price}</p>`;
+};
+
+window.logout = async () => { await signOut(auth); location.reload(); };
+</script>
+</body>
+</html>
