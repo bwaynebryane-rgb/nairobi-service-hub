@@ -16,8 +16,8 @@ table{width:100%;border-collapse:collapse} th,td{padding:10px;border-bottom:1px 
 <body>
 <div id="loginBox" class="card">
 <h1>NAIROBIHUB ADMIN</h1>
-<p>Admin Only - dailykelyrics@gmail.com</p>
-<input id="email" placeholder="Admin Email" value="dailykelyrics@gmail.com">
+<p>Admin Only - bwaynebryane@gmail.com</p>
+<input id="email" placeholder="Admin Email" value="bwaynebryane@gmail.com">
 <input id="pass" type="password" placeholder="Password">
 <button onclick="login()">LOGIN AS ADMIN</button>
 <p id="msg"></p>
@@ -50,7 +50,7 @@ const firebaseConfig = {
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const db = getFirestore(app);
-const ADMIN_EMAIL = "dailykelyrics@gmail.com";
+const ADMIN_EMAIL = "bwaynebryane@gmail.com";
 
 window.login = async () => {
   const email = document.getElementById('email').value.trim();
