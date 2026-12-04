@@ -1,13 +1,12 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">vb;;;;;
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Nairobi Service Hub - Hire Trusted Workers</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;font-family:Arial,sans-serif}
 body{background:#f5f5f5;color:#333}
-/* TOP BAR */
 .topbar{background:#f68b1e;padding:12px 15px;position:sticky;top:0;z-index:100;box-shadow:0 2px 8px rgba(0,0,0,.2)}
 .top-inner{max-width:1100px;margin:auto;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 .logo{color:white;font-size:22px;font-weight:900;white-space:nowrap;cursor:pointer}
@@ -19,16 +18,13 @@ body{background:#f5f5f5;color:#333}
 .btn-white{background:white;color:#f68b1e}
 .btn-dark{background:#1a1a1a;color:white}
 .btn-orange{background:#f68b1e;color:white;width:100%;padding:13px;font-size:16px;margin-top:10px}
-/* HERO */
 .hero{background:white;margin:12px auto;max-width:1100px;border-radius:8px;padding:18px;display:flex;gap:15px;align-items:center;flex-wrap:wrap}
 .hero h1{font-size:26px;line-height:1.2}
 .hero h1 span{color:#f68b1e}
 .hero p{color:#666;margin-top:6px;font-size:14px}
-/* CATS */
 .cats{max-width:1100px;margin:auto;display:flex;gap:8px;overflow:auto;padding:5px 10px}
 .cat{background:white;border:1px solid #ddd;padding:9px 15px;border-radius:20px;white-space:nowrap;cursor:pointer;font-weight:bold;font-size:13px}
 .cat.active{background:#f68b1e;color:white;border-color:#f68b1e}
-/* GRID */
 .wrap{max-width:1100px;margin:auto;padding:10px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
 .card{background:white;border-radius:8px;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,.08);padding-bottom:12px}
@@ -39,7 +35,6 @@ body{background:#f5f5f5;color:#333}
 .loc{color:#777;font-size:13px}
 .stars{color:#f68b1e;font-size:13px}
 .wa{background:#25D366;color:white;text-decoration:none;display:block;text-align:center;padding:11px;border-radius:5px;font-weight:bold;margin-top:10px}
-/* MODAL */
 .modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:200;align-items:center;justify-content:center;padding:15px}
 .modal.open{display:flex}
 .box{background:white;width:100%;max-width:420px;border-radius:10px;padding:22px;max-height:90vh;overflow:auto}
@@ -50,6 +45,7 @@ body{background:#f5f5f5;color:#333}
 .tabs .on{background:#f68b1e;color:white}
 .small{font-size:12px;color:#888;margin-top:8px;text-align:center}
 .close{float:right;cursor:pointer;font-size:22px}
+footer{background:#1a1a1a;color:#ccc;text-align:center;padding:20px;font-size:13px;line-height:1.6}
 @media(max-width:600px){.hero h1{font-size:21px}.logo{font-size:19px}}
 </style>
 </head>
@@ -62,15 +58,16 @@ body{background:#f5f5f5;color:#333}
 </div></div>
 
 <div class="hero">
-<div style="flex:1"><h1>Hire Trusted Workers in Nairobi <span>in Minutes.</span></h1><p>Plumbers, Cleaners, Electricians, Painters, Carpenters - Verified, Affordable, Near You.</p>
-<div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap"><span class="badge">✅ Verified Workers</span><span class="badge">⚡ Same Day</span><span class="badge">💬 WhatsApp Direct</span></div></div>
+<div style="flex:1"><h1>Hire Trusted Workers in Nairobi <span>in Minutes.</span></h1><p>Plumbers, Cleaners, Electricians, Painters, Carpenters - Rated by customers, Affordable, Near You. Browse free, no login needed.</p>
+<div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap"><span class="badge">✅ Phone Listed</span><span class="badge">⚡ Same Day</span><span class="badge">💬 WhatsApp Direct</span></div></div>
 <img src="https://images.unsplash.com/photo-1581578731548-c64695cc6952?w=400" style="width:180px;height:120px;object-fit:cover;border-radius:8px">
 </div>
 
 <div class="cats" id="cats"></div>
-<div class="wrap"><h3 id="count" style="margin-bottom:10px"></h3><div class="grid" id="grid"></div></div>
+<div class="wrap"><h3 id="count" style="margin-bottom:10px"></h3><div class="grid" id="grid"></div>
+<p style="text-align:center;color:#777;font-size:13px;margin:20px 0">Workers are listed by themselves. NairobiHub does not guarantee work. Always confirm price, ID and references before paying. Never pay full amount upfront.</p>
+</div>
 
-<!-- AUTH MODAL -->
 <div class="modal" id="authModal"><div class="box">
 <span class="close" onclick="closeAll()">×</span>
 <h2>Welcome to NairobiHub</h2><p style="color:#666;font-size:13px">Login or create your free account</p>
@@ -87,12 +84,11 @@ body{background:#f5f5f5;color:#333}
 <input id="sPass" type="password" placeholder="Create Password (6+ chars)">
 <select id="sType"><option value="customer">I want to HIRE workers</option><option value="worker">I am a WORKER - I want jobs</option></select>
 <button class="btn-orange" onclick="doSignup()">CREATE ACCOUNT →</button>
-<p class="small">We will send a verification email to your inbox.<br>Check Spam folder if you don't see it.</p>
+<p class="small">Demo version - account saved on this device only.</p>
 </div>
 <p id="authMsg" style="text-align:center;margin-top:10px;font-weight:bold"></p>
 </div></div>
 
-<!-- LIST MODAL -->
 <div class="modal" id="listModal"><div class="box">
 <span class="close" onclick="closeAll()">×</span>
 <h2>List Your Service</h2>
@@ -102,7 +98,15 @@ body{background:#f5f5f5;color:#333}
 <input id="wPrice" type="number" placeholder="Price per day e.g. 1500">
 <input id="wPhone" placeholder="WhatsApp Number e.g. 0712345678">
 <button class="btn-orange" onclick="addWorker()">PUBLISH SERVICE →</button>
+<p class="small">Your phone number will be shown to customers so they can WhatsApp you.</p>
 </div></div>
+
+<footer>
+<b style="color:#fff">Nairobi Service Hub - Nairobi, Kenya</b><br>
+By using this site you agree: Workers are independent. Always meet in public / confirm ID. We do not share your phone publicly except when you list a service.<br>
+Terms • Privacy • Contact: NairobiHub on WhatsApp<br>
+© 2026 NairobiHub - Made by Brian in Rongai
+</footer>
 
 <script>
 let workers = JSON.parse(localStorage.getItem('hub_workers')||'null') || [
@@ -120,7 +124,7 @@ function render(){
 let q=(document.getElementById('q').value||'').toLowerCase();
 let list=workers.filter(w=>(active=='All'||w.skill==active)&&(w.name.toLowerCase().includes(q)||w.skill.toLowerCase().includes(q)||w.area.toLowerCase().includes(q)));
 document.getElementById('count').innerText=list.length+' Workers Found in Nairobi';
-document.getElementById('grid').innerHTML=list.map(w=>`<div class="card"><img src="${w.img}"><div class="card-body"><span class="badge">✓ VERIFIED</span><h3 style="margin-top:6px">${w.name}</h3><div class="stars">⭐ ${w.rating}</div><div class="loc">${w.skill} • ${w.area}</div><div class="price">KES ${w.price.toLocaleString()} <span style="font-size:12px;color:#777;font-weight:normal">/ day</span></div><a class="wa" href="https://wa.me/${w.phone}?text=Hi ${encodeURIComponent(w.name)}, I found you on NairobiHub. Are you available?" target="_blank">💬 WhatsApp Now</a></div></div>`).join('')||'<p>No workers found. Try another search.</p>';
+document.getElementById('grid').innerHTML=list.map(w=>`<div class="card"><img src="${w.img}"><div class="card-body"><span class="badge">✓ PHONE LISTED</span><h3 style="margin-top:6px">${w.name}</h3><div class="stars">⭐ ${w.rating}</div><div class="loc">${w.skill} • ${w.area}</div><div class="price">KES ${w.price.toLocaleString()} <span style="font-size:12px;color:#777;font-weight:normal">/ day</span></div><a class="wa" href="https://wa.me/${w.phone}?text=Hi ${encodeURIComponent(w.name)}, I found you on NairobiHub. Are you available?" target="_blank">💬 WhatsApp Now</a></div></div>`).join('')||'<p>No workers found. Try another search.</p>';
 renderCats();
 }
 function openAuth(){document.getElementById('authModal').classList.add('open')}
@@ -138,9 +142,9 @@ if(!n||!e||!p) return alert('Fill all fields');
 if(p.length<6) return alert('Password must be 6+ chars');
 let users=JSON.parse(localStorage.getItem('hub_users')||'[]');
 if(users.find(u=>u.email==e)) return alert('This email already has an account. Please Login.');
-users.push({name:n,email:e,pass:p,type:document.getElementById('sType').value,verified:false});
+users.push({name:n,email:e,pass:p,type:document.getElementById('sType').value});
 localStorage.setItem('hub_users',JSON.stringify(users));
-document.getElementById('authMsg').innerHTML='✅ Account Created! We sent verification email to '+e+'<br><small>Check your inbox / spam. For demo, click LOGIN to continue.</small>';
+document.getElementById('authMsg').innerHTML='✅ Account Created! You can now Login.';
 showTab('login');
 }
 function doLogin(){
@@ -173,141 +177,6 @@ function updateAuthUI(){
   }
 }
 updateAuthUI();
-</script>
-<script type="module">
-import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-import { getAuth, signInWithEmailAndPassword, createUserWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-
-const firebaseConfig = {
-  apiKey: "AIzaSyBBLB0BNUb2R8NKwMrVRLNHiTsR56oyyAo",
-  authDomain: "nairobi-service-hub.firebaseapp.com",
-  projectId: "nairobi-service-hub",
-  storageBucket: "nairobi-service-hub.firebasestorage.app",
-  messagingSenderId: "248912405135",
-  appId: "1:248912405135:web:22bf824d136ebd8ce186fa"
-};
-
-const app = initializeApp(firebaseConfig);
-const auth = getAuth(app);
-window.firebaseAuth = auth;
-
-window.loginUser = async () => {
-  const email = document.getElementById('email').value;
-  const pass = document.getElementById('password').value;
-  try {
-    const userCred = await signInWithEmailAndPassword(auth, email, pass);
-    localStorage.setItem('hubUser', userCred.user.email);
-    alert("Logged in!");
-    location.reload();
-  } catch(e){ alert(e.message); }
-};
-
-window.signupUser = async () => {
-  const email = document.getElementById('email').value;
-  const pass = document.getElementById('password').value;
-  try {
-    const userCred = await createUserWithEmailAndPassword(auth, email, pass);
-    localStorage.setItem('hubUser', userCred.user.email);
-    alert("Account created!");
-    location.reload();
-  } catch(e){ alert(e.message); }
-};
-
-window.logoutUser = async () => {
-  await signOut(auth);
-  localStorage.removeItem('hubUser');
-  location.reload();
-};
-</script>
-<script>
-// === INVITE CODE GATE ===
-const INVITE_CODE = "HUB2026";
-
-// Add invite box automatically when page loads
-window.addEventListener('load', () => {
-  setTimeout(() => {
-    const allInputs = document.querySelectorAll('input');
-    allInputs.forEach(inp => {
-      if(inp.placeholder && inp.placeholder.toLowerCase().includes('password')){
-        // Don't add twice
-        if(document.getElementById('inviteCodeInput')) return;
-        const invite = document.createElement('input');
-        invite.id = 'inviteCodeInput';
-        invite.placeholder = 'Enter Invite Code (Ask Admin)';
-        invite.style.cssText = 'width:100%;padding:12px;margin:10px 0;border:1px solid #ddd;border-radius:8px;';
-        inp.parentNode.insertBefore(invite, inp.nextSibling);
-      }
-    });
-  }, 500);
-});
-
-// Block signup if code is wrong
-document.addEventListener('click', (e) => {
-  if(e.target.textContent && e.target.textContent.toUpperCase().includes('CREATE ACCOUNT')){
-    const codeInput = document.getElementById('inviteCodeInput');
-    if(codeInput){
-      if(codeInput.value.trim().toUpperCase() !== INVITE_CODE){
-        e.stopPropagation();
-        e.preventDefault();
-        alert('Invalid Invite Code! Ask Brian for the correct code to join NairobiHub.');
-        return false;
-      }
-    }
-  }
-}, true);
-</script>
-<script type="module">
-import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-
-const firebaseConfig = {
-  apiKey: "AIzaSyBEUFehmB0oR5Dg6F1q5G7P0Uo8jKZJ6k",
-  authDomain: "paperoute-9cf2d.firebaseapp.com",
-  projectId: "paperoute-9cf2d",
-  storageBucket: "paperoute-9cf2d.appspot.com",
-  messagingSenderId: "123456789",
-  appId: "1:123456789:web:abcdef123456"
-};
-const app = initializeApp(firebaseConfig, "realAuth");
-const realAuth = getAuth(app);
-
-// Find inputs by placeholder, not by ID
-function findInput(keyword){
-  const inputs = document.querySelectorAll('input');
-  for(let i of inputs){
-    if(i.placeholder && i.placeholder.toLowerCase().includes(keyword)) return i;
-    if(i.type === 'email' && keyword==='email') return i;
-  }
-  return null;
-}
-
-document.addEventListener('click', async (e) => {
-  const txt = e.target.textContent ? e.target.textContent.trim().toUpperCase() : '';
-  // Only bottom CREATE ACCOUNT button, not the top tab
-  if(txt === 'CREATE ACCOUNT' || txt === 'CREATE ACCOUNT →'){
-    const emailInput = findInput('email');
-    const passInput = findInput('password');
-    const codeInput = document.getElementById('inviteCodeInput');
-    if(!emailInput || !passInput) return;
-    // If invite box exists and is visible, check it
-    if(codeInput && codeInput.offsetParent !== null){
-      if(codeInput.value.trim().toUpperCase() !== 'HUB2026'){
-        alert('Invalid Invite Code!');
-        return;
-      }
-    }
-    const email = emailInput.value.trim();
-    const pass = passInput.value;
-    if(!email || !pass) return;
-    try{
-      await createUserWithEmailAndPassword(realAuth, email, pass);
-      alert('REAL Account Created in Firebase! Welcome to NairobiHub!');
-      location.reload();
-    }catch(err){
-      alert('Firebase Error: ' + err.message);
-    }
-  }
-}, true);
 </script>
 </body>
 </html>
